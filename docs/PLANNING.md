@@ -1,83 +1,286 @@
-# Plan de desarrollo de AccesoQR
+# Plan de desarrollo — AccesoQR
 
-Ya programado: lista y alta, pantalla de detalle y formularios (eventos con asistentes e ingresos sin repetidos). Falta probarlo en un teléfono. Ver [ESTADO.md](ESTADO.md).
+Guía para construir la propuesta **fase por fase**. Complementa a [ROADMAP.md](ROADMAP.md) (qué y cuándo), [PROPUESTA.md](PROPUESTA.md) (qué debe hacer la app) y [BACKLOG.md](BACKLOG.md) (issues).
+
+> Acceso en varias puertas, detección de entradas repetidas e informe para auspiciadores.
+
+La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formularios (ver [ESTADO.md](ESTADO.md)). Falta probarla en un teléfono.
 
 ## Forma de trabajo
-1. Una rama por fase y commits chicos (`feat:`, `fix:`, `test:`, `docs:`).
-2. Primero la lógica y su prueba, después la pantalla.
-3. Probar en el teléfono al terminar cada tarea.
 
-**Terminado significa:** `npx tsc --noEmit` y `npm test` sin errores, funciona en modo avión lo que no dependa de un servidor, los datos persisten y los textos están en español.
+1. **Una fase por rama:** `git checkout -b fase-N-nombre`.
+2. **Un issue por tarea** (usá los títulos de abajo) y un milestone por fase.
+3. **Commits chicos** con prefijo: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
+4. **Pull request al cerrar la fase** con los criterios de salida marcados.
+5. **Primero la lógica pura y sus pruebas** (en `src/lib/`), después la pantalla.
+6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
-Duración estimada: **34 días** de trabajo (el piloto incluye dos semanas de uso).
+### Definición de «terminado»
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
+- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [ ] Los datos persisten al reiniciar la app.
+- [ ] La regla de negocio tiene prueba o verificación manual anotada.
+- [ ] CHANGELOG actualizado.
 
-## Fase 1: Completar la base
+## Calendario sugerido
 
-**Objetivo:** Dejar lo programado usable a diario. **Estimación:** 4 días. **Rama:** `fase-1`.
+| Fase | Nombre | Días | Acumulado | Tareas |
+|---|---|---|---|---|
+| 1 | Completar la base | 4 | 4 | 7 |
+| 2 | Núcleo de la propuesta | 7 | 11 | 10 |
+| 3 | Diferenciador | 11 | 22 | 16 |
+| 4 | Piloto y lanzamiento | 12 | 34 | 8 |
 
-### F1-T1 Probar la base en un teléfono (1 d)
-- [ ] Creo y consulto registros en modo avión sin errores
+Total: **34 días**. Si una fase se pasa del doble, recortá alcance dentro de la fase en lugar de saltar a la siguiente.
 
-### F1-T2 Editar y borrar registros (3 d)
-- [ ] Corrijo o elimino un registro, con confirmación antes de borrar
+---
 
-## Fase 2: Núcleo de la propuesta
+## Fase 1 — Completar la base
 
-**Objetivo:** Construir lo que el cliente usa cada semana. **Estimación:** 7 días. **Rama:** `fase-2`.
+**Estimación:** 4 días. **Rama sugerida:** `fase-1-completar-la-base`.
 
-### F2-T1 Importar inscritos (3 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Objetivo:** Dejar lo ya programado verificado en un teléfono y permitir corregir errores de carga.
 
-**Se acepta cuando:** Importo un CSV y veo filas cargadas y rechazadas.
+**Historias que se completan:** ninguna (preparación y entrega).
 
-### F2-T2 Lectura QR sin conexión (4 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Tareas**
+- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
+- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
+- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
-**Se acepta cuando:** Un QR válido registra el ingreso en modo avión.
+**Criterio de salida**
+- [ ] Creo, edito, borro y consulto en modo avión sin errores.
+- [ ] Los datos siguen ahí al reiniciar la app.
+- [ ] Definición de «terminado» cumplida.
 
-## Fase 3: Diferenciador
+---
 
-**Objetivo:** Construir lo que justifica pagar por la app. **Estimación:** 11 días. **Rama:** `fase-3`.
+## Fase 2 — Núcleo de la propuesta
 
-### F3-T1 Sincronización entre puertas (6 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Servidor: endpoint, permisos y manejo sin conexión
+**Estimación:** 7 días. **Rama sugerida:** `fase-2-nucleo-de-la-propuesta`.
 
-**Se acepta cuando:** Dos puertas terminan con la misma lista de ingresos.
+**Objetivo:** Construir lo que el cliente usa cada semana.
 
-### F3-T2 Detección de repetidos (2 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Historias que se completan:** HU-01 (Importar inscritos), HU-02 (Lectura QR sin conexión).
 
-**Se acepta cuando:** Un segundo ingreso muestra hora y puerta del primero.
+### HU-01 — Importar inscritos
 
-### F3-T3 Informe de asistencia (3 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Como** organizador del evento **quiero** importar inscritos **para** cargar la lista sin teclear.
 
-**Se acepta cuando:** El informe muestra ingresos por hora y total.
+- **Datos sugeridos:** `asistentes(codigo unico, nombre, tipo)`
+- **Pantalla:** Importación con vista previa
+- **Caso borde:** Volver a importar actualiza sin duplicar
 
-## Fase 4: Piloto y lanzamiento
+**Tareas**
+- [ ] **F2-T1** Datos (asistentes(codigo unico, nombre, tipo)) con migración y consultas (3.5 h)
+- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Volver a importar actualiza sin duplicar» (4.5 h)
+- [ ] **F2-T3** Pantalla (Importación con vista previa) (6.5 h)
+- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h)
 
-**Objetivo:** Validar con clientes reales y publicar. **Estimación:** 12 días. **Rama:** `fase-4`.
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando elijo un CSV, entonces veo filas cargadas y rechazadas con motivo.
+- [ ] Caso borde: Volver a importar actualiza sin duplicar.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
-### F4-T1 Piloto con 1 a 3 clientes (10 d)
-- [ ] Usan la app dos semanas y anoto qué falta
+### HU-02 — Lectura QR sin conexión
 
-### F4-T2 APK y release v1.0.0 (2 d)
-- [ ] El APK instala y funciona en un teléfono limpio
+**Como** organizador del evento **quiero** lectura QR sin conexión **para** no frenar la fila sin internet.
 
-## Si te trabás
-Más de dos horas sin avanzar: reducí la tarea al caso mínimo y anotá lo que quedó fuera en el backlog.
+- **Datos sugeridos:** `ingresos(asistente_id, puerta, fecha)`
+- **Pantalla:** Escáner a pantalla completa con sonido
+- **Caso borde:** Un código de otro evento se rechaza
+
+**Tareas**
+- [ ] **F2-T6** Datos (ingresos(asistente_id, puerta, fecha)) con migración y consultas (5 h)
+- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Un código de otro evento se rechaza» (6 h)
+- [ ] **F2-T8** Pantalla (Escáner a pantalla completa con sonido) (8.5 h)
+- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2.5 h)
+- [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2.5 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando escaneo un código, entonces veo válido o inválido en menos de un segundo.
+- [ ] Caso borde: Un código de otro evento se rechaza.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+**Criterio de salida**
+- [ ] HU-01: veo filas cargadas y rechazadas con motivo.
+- [ ] HU-02: veo válido o inválido en menos de un segundo.
+- [ ] Definición de «terminado» cumplida.
+
+---
+
+## Fase 3 — Diferenciador
+
+**Estimación:** 11 días. **Rama sugerida:** `fase-3-diferenciador`.
+
+**Objetivo:** Construir lo que justifica pagar por la app.
+
+**Historias que se completan:** HU-03 (Sincronización entre puertas), HU-04 (Detección de repetidos), HU-05 (Informe de asistencia).
+
+### HU-03 — Sincronización entre puertas
+
+**Como** organizador del evento **quiero** sincronización entre puertas **para** compartir los ingresos entre puertas.
+
+- **Datos sugeridos:** `cola(ingreso_id, enviado_en)`
+- **Pantalla:** Estado de sincronización
+- **Caso borde:** Un ingreso repetido entre puertas conserva el primero
+- **Servidor:** necesario; definir antes de empezar.
+
+**Tareas**
+- [ ] **F3-T1** Datos (cola(ingreso_id, enviado_en)) con migración y consultas (7 h)
+- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un ingreso repetido entre puertas conserva el primero» (9 h)
+- [ ] **F3-T3** Pantalla (Estado de sincronización) (9 h)
+- [ ] **F3-T4** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (5.5 h)
+- [ ] **F3-T5** Estados vacíos, carga y errores con mensajes en español (3.5 h)
+- [ ] **F3-T6** Verificación manual de HU-03 en un teléfono y CHANGELOG (2 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando una puerta recupera conexión, entonces envía sus ingresos y recibe los de otras.
+- [ ] Caso borde: Un ingreso repetido entre puertas conserva el primero.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+### HU-04 — Detección de repetidos
+
+**Como** organizador del evento **quiero** detección de repetidos **para** evitar entradas compartidas.
+
+- **Datos sugeridos:** `consulta sobre ingresos`
+- **Pantalla:** Pantalla de alerta
+- **Caso borde:** Un evento con reingreso permitido no alerta igual
+
+**Tareas**
+- [ ] **F3-T7** Datos (consulta sobre ingresos) con migración y consultas (2.5 h)
+- [ ] **F3-T8** Reglas en src/lib/ con pruebas, incluido el caso «Un evento con reingreso permitido no alerta igual» (3 h)
+- [ ] **F3-T9** Pantalla (Pantalla de alerta) (4 h)
+- [ ] **F3-T10** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F3-T11** Verificación manual de HU-04 en un teléfono y CHANGELOG (1 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando se escanea un código ya usado, entonces veo hora y puerta del primer ingreso.
+- [ ] Caso borde: Un evento con reingreso permitido no alerta igual.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+### HU-05 — Informe de asistencia
+
+**Como** organizador del evento **quiero** informe de asistencia **para** entregar resultados a auspiciadores.
+
+- **Datos sugeridos:** `consulta sobre ingresos`
+- **Pantalla:** Informe en PDF y CSV
+- **Caso borde:** No incluye datos personales sin consentimiento
+
+**Tareas**
+- [ ] **F3-T12** Datos (consulta sobre ingresos) con migración y consultas (3.5 h)
+- [ ] **F3-T13** Reglas en src/lib/ con pruebas, incluido el caso «No incluye datos personales sin consentimiento» (4.5 h)
+- [ ] **F3-T14** Pantalla (Informe en PDF y CSV) (6.5 h)
+- [ ] **F3-T15** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F3-T16** Verificación manual de HU-05 en un teléfono y CHANGELOG (2 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando genero el informe, entonces muestra ingresos por hora, tipo y total.
+- [ ] Caso borde: No incluye datos personales sin consentimiento.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+**Criterio de salida**
+- [ ] HU-03: envía sus ingresos y recibe los de otras.
+- [ ] HU-04: veo hora y puerta del primer ingreso.
+- [ ] HU-05: muestra ingresos por hora, tipo y total.
+- [ ] Definición de «terminado» cumplida.
+
+---
+
+## Fase 4 — Piloto y lanzamiento
+
+**Estimación:** 12 días. **Rama sugerida:** `fase-4-piloto-y-lanzamiento`.
+
+**Objetivo:** Validar con clientes reales y publicar la versión 1.0.0.
+
+**Historias que se completan:** ninguna (preparación y entrega).
+
+**Tareas**
+- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
+- [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
+- [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
+- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
+- [ ] **F4-T6** Corregir los errores del piloto (18 h)
+- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
+
+**Criterio de salida**
+- [ ] El APK instala y funciona en un teléfono limpio.
+- [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
+- [ ] Definición de «terminado» cumplida.
+
+---
+
+## Lanzamiento (v1.0.0)
+- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [ ] Capturas de pantalla para el README.
+- [ ] Revisar textos, íconos y nombre en `app.json`.
+- [ ] Probar el APK en un teléfono limpio, sin Expo Go.
+- [ ] Publicar el release con el APK.
+- [ ] Pasar las ideas pendientes a issues para la versión 1.1.
+
+## Plantilla de issue
+```
+Título: [F2-T1] <tarea>
+Fase: N — <nombre>
+Historia: HU-XX
+Criterios:
+- [ ] ...
+Notas técnicas: ...
+```
+
+## Cronograma día por día (fases 1 a 3)
+
+Jornadas de 6 horas efectivas. Si un día se atrasa, mové la tarea al siguiente, no la saltees.
+
+### Fase 1 — Completar la base
+- **Día 1:** `F1-T1` Instalar dependencias (npm install) y abrir la app en Expo Go (1 h); `F1-T2` Probar alta, lista y detalle en modo avión y anotar fallas (2 h); `F1-T3` Revisar que la base se cree y migre sola en una instalación limpia (3 h).
+- **Día 2:** `F1-T4` Editar registros reutilizando el formulario, con validación (6 h).
+- **Día 3:** `F1-T4` Editar registros reutilizando el formulario, con validación (1 h); `F1-T5` Borrar registros con confirmación y borrado de sus datos relacionados (5 h).
+- **Día 4:** `F1-T6` Pruebas de las funciones de edición y borrado (4 h); `F1-T7` Actualizar ESTADO.md y CHANGELOG (2 h).
+
+### Fase 2 — Núcleo de la propuesta
+- **Día 5:** `F2-T1` Importar inscritos: datos (asistentes(codigo unico, nombre, tipo)) con migración y consultas (3.5 h); `F2-T2` Importar inscritos: reglas en src/lib/ con pruebas, incluido el caso «Volver a importar actualiza sin duplicar» (2.5 h).
+- **Día 6:** `F2-T2` Importar inscritos: reglas en src/lib/ con pruebas, incluido el caso «Volver a importar actualiza sin duplicar» (2 h); `F2-T3` Importar inscritos: pantalla (Importación con vista previa) (4 h).
+- **Día 7:** `F2-T3` Importar inscritos: pantalla (Importación con vista previa) (2.5 h); `F2-T4` Importar inscritos: estados vacíos, carga y errores con mensajes en español (2 h); `F2-T5` Importar inscritos: verificación manual de HU-01 en un teléfono y CHANGELOG (1.5 h).
+- **Día 8:** `F2-T5` Importar inscritos: verificación manual de HU-01 en un teléfono y CHANGELOG (0.5 h); `F2-T6` Lectura QR sin conexión: datos (ingresos(asistente_id, puerta, fecha)) con migración y consultas (5 h); `F2-T7` Lectura QR sin conexión: reglas en src/lib/ con pruebas, incluido el caso «Un código de otro evento se rechaza» (0.5 h).
+- **Día 9:** `F2-T7` Lectura QR sin conexión: reglas en src/lib/ con pruebas, incluido el caso «Un código de otro evento se rechaza» (5.5 h); `F2-T8` Lectura QR sin conexión: pantalla (Escáner a pantalla completa con sonido) (0.5 h).
+- **Día 10:** `F2-T8` Lectura QR sin conexión: pantalla (Escáner a pantalla completa con sonido) (6 h).
+- **Día 11:** `F2-T8` Lectura QR sin conexión: pantalla (Escáner a pantalla completa con sonido) (2 h); `F2-T9` Lectura QR sin conexión: estados vacíos, carga y errores con mensajes en español (2.5 h); `F2-T10` Lectura QR sin conexión: verificación manual de HU-02 en un teléfono y CHANGELOG (1.5 h).
+- **Día 12:** `F2-T10` Lectura QR sin conexión: verificación manual de HU-02 en un teléfono y CHANGELOG (1 h); `F3-T1` Sincronización entre puertas: datos (cola(ingreso_id, enviado_en)) con migración y consultas (5 h).
+
+### Fase 3 — Diferenciador
+- **Día 13:** `F3-T1` Sincronización entre puertas: datos (cola(ingreso_id, enviado_en)) con migración y consultas (2 h); `F3-T2` Sincronización entre puertas: reglas en src/lib/ con pruebas, incluido el caso «Un ingreso repetido entre puertas conserva el primero» (4 h).
+- **Día 14:** `F3-T2` Sincronización entre puertas: reglas en src/lib/ con pruebas, incluido el caso «Un ingreso repetido entre puertas conserva el primero» (5 h); `F3-T3` Sincronización entre puertas: pantalla (Estado de sincronización) (1 h).
+- **Día 15:** `F3-T3` Sincronización entre puertas: pantalla (Estado de sincronización) (6 h).
+- **Día 16:** `F3-T3` Sincronización entre puertas: pantalla (Estado de sincronización) (2 h); `F3-T4` Sincronización entre puertas: servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (4 h).
+- **Día 17:** `F3-T4` Sincronización entre puertas: servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (1.5 h); `F3-T5` Sincronización entre puertas: estados vacíos, carga y errores con mensajes en español (3.5 h); `F3-T6` Sincronización entre puertas: verificación manual de HU-03 en un teléfono y CHANGELOG (1 h).
+- **Día 18:** `F3-T6` Sincronización entre puertas: verificación manual de HU-03 en un teléfono y CHANGELOG (1 h); `F3-T7` Detección de repetidos: datos (consulta sobre ingresos) con migración y consultas (2.5 h); `F3-T8` Detección de repetidos: reglas en src/lib/ con pruebas, incluido el caso «Un evento con reingreso permitido no alerta igual» (2.5 h).
+- **Día 19:** `F3-T8` Detección de repetidos: reglas en src/lib/ con pruebas, incluido el caso «Un evento con reingreso permitido no alerta igual» (0.5 h); `F3-T9` Detección de repetidos: pantalla (Pantalla de alerta) (4 h); `F3-T10` Detección de repetidos: estados vacíos, carga y errores con mensajes en español (1 h); `F3-T11` Detección de repetidos: verificación manual de HU-04 en un teléfono y CHANGELOG (0.5 h).
+- **Día 20:** `F3-T11` Detección de repetidos: verificación manual de HU-04 en un teléfono y CHANGELOG (0.5 h); `F3-T12` Informe de asistencia: datos (consulta sobre ingresos) con migración y consultas (3.5 h); `F3-T13` Informe de asistencia: reglas en src/lib/ con pruebas, incluido el caso «No incluye datos personales sin consentimiento» (2 h).
+- **Día 21:** `F3-T13` Informe de asistencia: reglas en src/lib/ con pruebas, incluido el caso «No incluye datos personales sin consentimiento» (2.5 h); `F3-T14` Informe de asistencia: pantalla (Informe en PDF y CSV) (3.5 h).
+- **Día 22:** `F3-T14` Informe de asistencia: pantalla (Informe en PDF y CSV) (3 h); `F3-T15` Informe de asistencia: estados vacíos, carga y errores con mensajes en español (2 h); `F3-T16` Informe de asistencia: verificación manual de HU-05 en un teléfono y CHANGELOG (1 h).
+- **Día 23:** `F3-T16` Informe de asistencia: verificación manual de HU-05 en un teléfono y CHANGELOG (1 h).
+
+### Fase 4 — Piloto y lanzamiento
+- **Primeros 3 días:** datos de ejemplo, respaldo y APK.
+- **Dos semanas de piloto:** instalar, acompañar una vez por semana y anotar problemas.
+- **Últimos días:** corregir, preparar capturas y publicar.
+
+## Rutina diaria
+1. Releé la tarea del día en [BACKLOG.md](BACKLOG.md) y su historia en [PROPUESTA.md](PROPUESTA.md).
+2. Escribí primero la prueba de la lógica, después el código.
+3. Probá en el teléfono antes del commit.
+4. Cerrá con un commit, el issue marcado y una línea en el CHANGELOG.
+
+## Qué hacer si te trabás
+- Más de 2 horas sin avanzar: reducí al caso mínimo y anotá lo que quedó fuera como issue `mejora`.
+- Duda de alcance: [PROPUESTA.md](PROPUESTA.md); si no está, no entra en la 1.0.
+- Duda de reglas de la versión base: [SPEC.md](SPEC.md).
