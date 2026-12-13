@@ -20,6 +20,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Acceso en varias puertas, detección de entradas repetidas e informe para auspiciadores.
+
+**Para:** Organizadores de ferias y congresos · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - **Escaneo QR offline** de entradas en la puerta.
