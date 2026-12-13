@@ -1,296 +1,181 @@
-# Pantallas y flujos — AccesoQR
+# Pantallas — AccesoQR
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista principal)
+├── app/nuevo.tsx  (Alta)
+├── app/detalle/[id].tsx  (Detalle)
+├── app/importar-inscritos.tsx  (HU-01, propuesta)
+├── app/lectura-qr-sin-conexion.tsx  (HU-02, propuesta)
+├── app/sincronizacion-entre-puertas.tsx  (HU-03, propuesta)
+├── app/deteccion-repetidos.tsx  (HU-04, propuesta)
+└── app/informe-asistencia.tsx  (HU-05, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Importar | `app/importar.tsx` | Lista / vista |
-| Evento | `app/evento.tsx` | Lista / vista |
-| Escáner | `app/escaner.tsx` | Lista / vista |
-| Lista de asistentes | `app/lista-de-asistentes.tsx` | Lista / vista |
-| Sincronización | `app/sincronizacion.tsx` | Lista / vista |
-| Ajustes | `app/ajustes.tsx` | Lista / vista |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista principal — `app/index.tsx`
+- **Objetivo:** Ver registros y abrir uno.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta — `app/nuevo.tsx`
+- **Objetivo:** Cargar un registro nuevo con validación.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle — `app/detalle/[id].tsx`
+- **Objetivo:** Ver el registro, sus movimientos y el total.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Lista de eventos con ingresos y pendientes de sincronizar
-- **Acciones:** Importar evento
+### HU-01 Importar inscritos — `app/importar-inscritos.tsx`
 
-**Bosquejo**
+**Qué muestra:** Importación con vista previa.
+
+**Objetivo:** cargar la lista sin teclear.
 
 ```
 ┌──────────────────────────────┐
-│ AccesoQR                     │
+│ ← Importar inscritos         │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Importar                 │
-│  ▸ Evento                   │
-│  ▸ Escáner                  │
-│  ▸ Lista de asistentes      │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** elijo un CSV → veo filas cargadas y rechazadas con motivo.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Lista de eventos con ingresos y pendientes de sincronizar |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Volver a importar actualiza sin duplicar.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 Lectura QR sin conexión — `app/lectura-qr-sin-conexion.tsx`
 
-### 2.2 Importar
+**Qué muestra:** Escáner a pantalla completa con sonido.
 
-- **Archivo:** `app/importar.tsx`
-- **Qué muestra:** Selector de archivo y resumen de importación
-- **Acciones:** Elegir archivo, confirmar
-- **Historias relacionadas:** HU-01 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** no frenar la fila sin internet.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Importar                    │
+│ ← Lectura QR sin conexión    │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** escaneo un código → veo válido o inválido en menos de un segundo.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Selector de archivo y resumen de importación |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un código de otro evento se rechaza.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Sincronización entre puertas — `app/sincronizacion-entre-puertas.tsx`
 
-### 2.3 Evento
+**Qué muestra:** Estado de sincronización.
 
-- **Archivo:** `app/evento.tsx`
-- **Qué muestra:** Contador de ingresos, accesos a escáner, lista y sincronización
-- **Acciones:** Escanear, buscar, sincronizar, exportar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04, HU-05, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** compartir los ingresos entre puertas.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Evento                      │
+│ ← Sincronización entre puert │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** una puerta recupera conexión → envía sus ingresos y recibe los de otras.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay eventos. Tocá «Escanear» para empezar. |
-| Con datos | Contador de ingresos, accesos a escáner, lista y sincronización |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un ingreso repetido entre puertas conserva el primero.» |
+| Sin conexión | «Sin conexión. Se enviará cuando vuelva internet.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Detección de repetidos — `app/deteccion-repetidos.tsx`
 
-### 2.4 Escáner
+**Qué muestra:** Pantalla de alerta.
 
-- **Archivo:** `app/escaner.tsx`
-- **Qué muestra:** Cámara con resultado grande en verde, rojo o amarillo, con sonido y vibración
-- **Acciones:** Escanear, linterna, búsqueda manual
-- **Historias relacionadas:** HU-02 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** evitar entradas compartidas.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Escáner                     │
+│ ← Detección de repetidos     │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** se escanea un código ya usado → veo hora y puerta del primer ingreso.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Cámara con resultado grande en verde, rojo o amarillo, con sonido y vibración |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un evento con reingreso permitido no alerta igual.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Informe de asistencia — `app/informe-asistencia.tsx`
 
-### 2.5 Lista de asistentes
+**Qué muestra:** Informe en PDF y CSV.
 
-- **Archivo:** `app/lista-de-asistentes.tsx`
-- **Qué muestra:** Lista con filtro (todos, ingresaron, faltan) y búsqueda
-- **Acciones:** Validar a mano
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04, HU-05, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** entregar resultados a auspiciadores.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Lista de asistentes         │
+│ ← Informe de asistencia      │
 ├──────────────────────────────┤
-│ nombre · evento_id           │
-│ nombre · evento_id           │
-│ nombre · evento_id           │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** genero el informe → muestra ingresos por hora, tipo y total.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay asistentes. Tocá «Validar a mano» para empezar. |
-| Con datos | Lista con filtro (todos, ingresaron, faltan) y búsqueda |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «No incluye datos personales sin consentimiento.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.6 Sincronización
-
-- **Archivo:** `app/sincronizacion.tsx`
-- **Qué muestra:** Pendientes, último envío y errores
-- **Acciones:** Sincronizar, reintentar
-- **Historias relacionadas:** HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Sincronización              │
-├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Pendientes, último envío y errores |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.7 Ajustes
-
-- **Archivo:** `app/ajustes.tsx`
-- **Qué muestra:** URL y token de SystemInscripciones
-- **Acciones:** Guardar, probar conexión
-- **Historias relacionadas:** HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Ajustes                     │
-├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | URL y token de SystemInscripciones |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Importar la lista de asistentes**
-
-```
-lo importo  →  se crea el evento con 500 asistentes y un resumen de cuántos se importaron y cuántos tuvieron error
-```
-
-**HU-02 — Escanear y validar entradas**
-
-```
-escaneo su QR  →  pantalla verde con su nombre y se registra el ingreso
-```
-
-**HU-03 — Ver el contador en vivo**
-
-```
-abro el evento  →  veo «100 / 400» y el porcentaje, actualizado en cada escaneo
-```
-
-**HU-04 — Buscar y validar a mano**
-
-```
-lo busco por nombre y confirmo  →  se registra el ingreso igual, marcado como manual
-```
-
-**HU-05 — Sincronizar con SystemInscripciones**
-
-```
-toco «Sincronizar»  →  se envían y quedan marcados como enviados
-```
-
-**HU-06 — Exportar asistencia**
-
-```
-toco «Exportar CSV»  →  el archivo incluye nombre, código, ingresó (sí/no), hora y origen (QR o manual)
-```
