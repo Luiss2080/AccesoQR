@@ -25,6 +25,8 @@ npm run web        # Expo web en http://localhost:8090 (react-native-web, solo p
 npx expo start     # Expo Go en Android/iOS
 ```
 
+Para una exportación web estática con la demo (por ejemplo, para mostrarla sin servidor de desarrollo): `EXPO_PUBLIC_DEMO=1 npx expo export --platform web`. Sin esa variable, la exportación sale como versión publicada: sin cuentas demo ni «Acceso rápido de prueba».
+
 ## Servidor de sincronización (opcional)
 
 ```bash
