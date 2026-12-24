@@ -71,8 +71,7 @@ export default function Escaner() {
   // Lectura continua: tras una entrada válida, vuelve sola a los 2 segundos.
   useEffect(() => {
     if (atras == null) return;
-    if (atras <= 0) return siguiente();
-    const t = setTimeout(() => setAtras((n) => (n == null ? null : n - 1)), 1000);
+    const t = setTimeout(() => (atras <= 1 ? siguiente() : setAtras(atras - 1)), 1000);
     return () => clearTimeout(t);
   }, [atras, siguiente]);
 
