@@ -39,9 +39,15 @@ Acceso en varias puertas, detección de entradas repetidas e informe para auspic
 
 ## Capturas
 
-| Login | Inicio | Escáner | Alerta |
-|---|---|---|---|
-| ![Login](docs/capturas/app/01-login.png) | ![Inicio](docs/capturas/app/02-inicio.png) | ![Escáner](docs/capturas/app/03-escaner.png) | ![Alerta](docs/capturas/app/04-repetido.png) |
+| Login | Inicio | Escáner | Entrada válida | Reingreso |
+|---|---|---|---|---|
+| ![Login](docs/capturas/app/organizador_celular_claro_00-login.png) | ![Inicio](docs/capturas/app/organizador_celular_claro_01-inicio.png) | ![Escáner](docs/capturas/app/organizador_celular_claro_02-escaner.png) | ![Válida](docs/capturas/app/organizador_celular_claro_03-valido.png) | ![Reingreso](docs/capturas/app/organizador_celular_claro_04-reingreso.png) |
+
+| Alertas | Asistentes | Informe | Tema oscuro | Tablet |
+|---|---|---|---|---|
+| ![Alertas](docs/capturas/app/organizador_celular_claro_06-alertas.png) | ![Asistentes](docs/capturas/app/organizador_celular_claro_08-asistentes.png) | ![Informe](docs/capturas/app/organizador_celular_claro_15-informe.png) | ![Oscuro](docs/capturas/app/organizador_celular_oscuro_01-inicio.png) | ![Tablet](docs/capturas/app/organizador_tablet_claro_01-inicio.png) |
+
+Todas las capturas (organizador, portero y organización sin eventos; celular y tablet; claro y oscuro) están en [docs/capturas/app](docs/capturas/app).
 
 Credenciales de prueba en [docs/CREDENCIALES.md](docs/CREDENCIALES.md). Guía de una página en [docs/GUIA-DE-USO.md](docs/GUIA-DE-USO.md).
 
