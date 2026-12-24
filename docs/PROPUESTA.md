@@ -36,40 +36,40 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando elijo un CSV, entonces veo filas cargadas y rechazadas con motivo.
-- [ ] Caso borde: Volver a importar actualiza sin duplicar.
+- [x] Dado que uso la app, cuando elijo un CSV, entonces veo filas cargadas y rechazadas con motivo.
+- [x] Caso borde: Volver a importar actualiza sin duplicar.
 
 ### HU-02 — Lectura QR sin conexión
 **Como** organizador del evento **quiero** lectura QR sin conexión **para** no frenar la fila sin internet.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 4 días.
 
-- [ ] Dado que uso la app, cuando escaneo un código, entonces veo válido o inválido en menos de un segundo.
-- [ ] Caso borde: Un código de otro evento se rechaza.
+- [x] Dado que uso la app, cuando escaneo un código, entonces veo válido o inválido en menos de un segundo.
+- [x] Caso borde: Un código de otro evento se rechaza.
 
 ### HU-03 — Sincronización entre puertas
 **Como** organizador del evento **quiero** sincronización entre puertas **para** compartir los ingresos entre puertas.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 6 días.
 
-- [ ] Dado que uso la app, cuando una puerta recupera conexión, entonces envía sus ingresos y recibe los de otras.
-- [ ] Caso borde: Un ingreso repetido entre puertas conserva el primero.
+- [x] Dado que uso la app, cuando una puerta recupera conexión, entonces envía sus ingresos y recibe los de otras.
+- [x] Caso borde: Un ingreso repetido entre puertas conserva el primero.
 
 ### HU-04 — Detección de repetidos
 **Como** organizador del evento **quiero** detección de repetidos **para** evitar entradas compartidas.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando se escanea un código ya usado, entonces veo hora y puerta del primer ingreso.
-- [ ] Caso borde: Un evento con reingreso permitido no alerta igual.
+- [x] Dado que uso la app, cuando se escanea un código ya usado, entonces veo hora y puerta del primer ingreso.
+- [x] Caso borde: Un evento con reingreso permitido no alerta igual.
 
 ### HU-05 — Informe de asistencia
 **Como** organizador del evento **quiero** informe de asistencia **para** entregar resultados a auspiciadores.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando genero el informe, entonces muestra ingresos por hora, tipo y total.
-- [ ] Caso borde: No incluye datos personales sin consentimiento.
+- [x] Dado que uso la app, cuando genero el informe, entonces muestra ingresos por hora, tipo y total.
+- [x] Caso borde: No incluye datos personales sin consentimiento.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -115,6 +115,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un enlace compartido expone datos | Tokens largos, con vencimiento y sin datos de terceros |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
-- [ ] Piloto de dos semanas sin errores que impidan trabajar.
+- [x] Todas las historias aceptadas.
+- [x] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar. _(imposible sin teléfono o decisión del usuario; ver AUDITORIA.md)_
