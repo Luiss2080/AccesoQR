@@ -85,7 +85,8 @@ export default function Historial() {
 
   return (
     <Pantalla encabezado={encabezado} barra="historial" refreshControl={refresco}>
-      <Aparece>
+      {evento ? (
+        <Aparece>
         <Hoja relleno={12} className="gap-s">
           <Buscador valor={texto} onCambiar={setTexto} placeholder="Buscar por nombre o código" />
           <Chips<Resultado>
@@ -104,7 +105,8 @@ export default function Historial() {
             <Chips<string> etiqueta="Filtrar por puerta" deslizable valor={puerta} onCambiar={(p) => setPuerta(p === puerta ? '' : p)} opciones={[{ valor: '', texto: 'Todas las puertas', icono: 'enter-outline' }, ...puertas.map((p) => ({ valor: p, texto: p }))]} />
           ) : null}
         </Hoja>
-      </Aparece>
+        </Aparece>
+      ) : null}
 
       {evento === undefined || !datos ? (
         <Cargando filas={6} />

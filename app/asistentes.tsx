@@ -109,7 +109,8 @@ export default function Asistentes() {
 
   return (
     <Pantalla encabezado={encabezado} barra="asistentes" refreshControl={refresco}>
-      <Aparece>
+      {evento ? (
+        <Aparece>
         <Hoja relleno={12} className="gap-s">
           <Buscador valor={texto} onCambiar={setTexto} placeholder="Buscar por nombre, código o empresa" />
           <Chips<Estado>
@@ -134,7 +135,8 @@ export default function Asistentes() {
             ]}
           />
         </Hoja>
-      </Aparece>
+        </Aparece>
+      ) : null}
 
       {evento === undefined || !datos ? (
         <Cargando filas={6} />
