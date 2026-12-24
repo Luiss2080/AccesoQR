@@ -13,6 +13,7 @@ function minutoEnCampana(azar: () => number, inicio: number, fin: number): numbe
 }
 
 const aMinutos = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+const aHora = (min: number) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 
 function fechaHora(diaISO: string, minutos: number): string {
   const [a, m, d] = diaISO.split('-').map(Number);
@@ -28,6 +29,10 @@ export async function sembrarDemo(db: SQLiteDatabase): Promise<void> {
   await db.withTransactionAsync(async () => {
     for (const [n, e] of EVENTOS_DEMO.entries()) {
       const dia = sumarDias(hoy, e.dias);
+      // Si se abre la demo antes de que empiece el evento de hoy, el evento empezó hace 4 horas (los ingresos nunca quedan en el futuro).
+      const finHoy = ahora.getHours() * 60 + ahora.getMinutes() - 5;
+      const temprano = e.dias === 0 && finHoy < aMinutos(e.horaInicio) + 60;
+      const horaInicio = temprano ? aHora(Math.max(0, finHoy - 240)) : e.horaInicio;
       const r = await db.runAsync(
         'INSERT INTO eventos (nombre, fecha, lugar, codigo, clave, reingreso, max_reingresos, hora_inicio, hora_fin, favorito, creado_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         e.nombre,
@@ -37,7 +42,7 @@ export async function sembrarDemo(db: SQLiteDatabase): Promise<void> {
         `demo${e.codigo.toLowerCase()}clave2026`,
         e.reingreso ? 1 : 0,
         e.maxReingresos,
-        e.horaInicio,
+        horaInicio,
         e.horaFin,
         e.favorito ? 1 : 0,
         new Date(Date.now() - (30 - n) * 86400000).toISOString(),
@@ -54,10 +59,8 @@ export async function sembrarDemo(db: SQLiteDatabase): Promise<void> {
       if (!e.asistencia) continue;
 
       // Para el evento de hoy, los ingresos terminan unos minutos antes de ahora.
-      const inicio = aMinutos(e.horaInicio);
-      const finHoy = ahora.getHours() * 60 + ahora.getMinutes() - 5;
-      const fin = e.dias === 0 ? Math.max(inicio + 60, Math.min(aMinutos(e.horaFin), finHoy)) : aMinutos(e.horaFin) - 60;
-      const desde = e.dias === 0 && finHoy < inicio + 60 ? Math.max(0, finHoy - 300) : inicio;
+      const desde = aMinutos(horaInicio);
+      const fin = e.dias === 0 ? Math.max(desde + 30, Math.min(aMinutos(e.horaFin), finHoy)) : aMinutos(e.horaFin) - 60;
       const asistieron = ids.slice(0, Math.round(ids.length * e.asistencia));
       const registros: { id: number; codigo: string; fecha: string; puerta: string; tipo: string; remoto: boolean }[] = [];
       for (const a of asistieron) {
