@@ -19,6 +19,7 @@ export function useSincronizar(evento: Evento | null, automatico: boolean, alTer
   const [estado, setEstado] = useState<EstadoEnvio>({ trabajando: false, error: null, fallos: 0, ultimo: null, proximo: null });
   const reloj = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fallos = useRef(0);
+  const propia = useRef<(() => Promise<Resultado | null>) | null>(null);
 
   const sincronizar = useCallback(async (): Promise<Resultado | null> => {
     if (!evento) return null;
@@ -44,10 +45,14 @@ export function useSincronizar(evento: Evento | null, automatico: boolean, alTer
       fallos.current += 1;
       const espera = esperaReintento(fallos.current);
       setEstado({ trabajando: false, error: e instanceof Error ? e.message : 'No se pudo sincronizar', fallos: fallos.current, ultimo: null, proximo: Date.now() + espera });
-      reloj.current = setTimeout(() => void sincronizar(), espera);
+      reloj.current = setTimeout(() => void propia.current?.(), espera);
       return null;
     }
   }, [db, evento, automatico, alTerminar]);
+
+  useEffect(() => {
+    propia.current = sincronizar;
+  }, [sincronizar]);
 
   // Sincronización automática cada minuto (si el usuario la activó).
   useEffect(() => {
