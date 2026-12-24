@@ -2,6 +2,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { MODO_DEMO } from '../../modoDemo';
 import type { Evento } from '../../db/eventos';
 import { contenidoQR } from '../../lib/qr';
 import { espacios } from '../../ui/tokens';
@@ -31,7 +32,7 @@ export function Manual({ evento, onLeer, onCamara }: { evento: Evento; onLeer: (
   const [pruebas, setPruebas] = useState<Prueba[]>([]);
 
   useEffect(() => {
-    if (__DEV__) void codigosDePrueba(db, evento).then(setPruebas);
+    if (MODO_DEMO) void codigosDePrueba(db, evento).then(setPruebas);
   }, [db, evento]);
 
   function validar() {
@@ -69,7 +70,7 @@ export function Manual({ evento, onLeer, onCamara }: { evento: Evento; onLeer: (
       {onCamara ? <BotonDegradado texto="Usar la cámara" icono="camera-outline" variante="contorno" onPress={onCamara} /> : null}
       {pruebas.length ? (
         <View className="gap-s">
-          <Text className="font-extra text-[13px] text-gris">Probar con (solo en desarrollo)</Text>
+          <Text className="font-extra text-[13px] text-gris">Probar con (modo demostración)</Text>
           <Chips<string> etiqueta="Códigos de prueba" valor="" onCambiar={(v) => onLeer(v)} opciones={pruebas.map((p) => ({ valor: p.valor, texto: p.texto }))} />
         </View>
       ) : null}
