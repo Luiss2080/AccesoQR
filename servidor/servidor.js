@@ -7,6 +7,7 @@
  * entrada, puerta, hora y teléfono). Cada puerta envía los suyos y recibe los de las demás desde su cursor.
  * La regla «un ingreso repetido entre puertas conserva el primero» (RP-03) la aplica cada teléfono al juntar.
  */
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
@@ -56,6 +57,13 @@ function sincronizar(almacen, cuerpo) {
   return { estado: 200, datos: { recibidos, ingresos: otros, cursor: guardado.ingresos.length } };
 }
 
+/** Compara la clave en tiempo constante (no da pistas por el tiempo de respuesta). */
+function claveCorrecta(cabecera, token) {
+  const a = Buffer.from(String(cabecera || ''));
+  const b = Buffer.from(`Bearer ${token}`);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 function crearServidor({ token, carpeta }) {
   if (!token || token.length < 16) throw new Error('Define ACCESOQR_TOKEN con al menos 16 caracteres');
   const almacen = crearAlmacen(carpeta);
@@ -67,7 +75,7 @@ function crearServidor({ token, carpeta }) {
     if (req.method === 'OPTIONS') return responder(204, {});
     if (req.method === 'GET' && req.url === '/api/salud') return responder(200, { ok: true });
     if (req.method !== 'POST' || req.url !== '/api/sincronizar') return responder(404, { error: 'No encontrado' });
-    if (req.headers.authorization !== `Bearer ${token}`) return responder(401, { error: 'Clave de acceso incorrecta' });
+    if (!claveCorrecta(req.headers.authorization, token)) return responder(401, { error: 'Clave de acceso incorrecta' });
     let texto = '';
     req.on('data', (parte) => {
       texto += parte;
@@ -84,7 +92,7 @@ function crearServidor({ token, carpeta }) {
   });
 }
 
-module.exports = { crearServidor, sincronizar, crearAlmacen };
+module.exports = { crearServidor, sincronizar, crearAlmacen, claveCorrecta };
 
 if (require.main === module) {
   const puerto = Number(process.env.PORT) || 8787;

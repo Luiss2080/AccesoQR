@@ -4,7 +4,7 @@
 import { MENSAJE_SIN_CONEXION, sincronizarConServidor, validarUrl } from '../servidor';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { sincronizar } = require('../../../servidor/servidor.js') as { sincronizar: (a: unknown, c: unknown) => { estado: number; datos: { recibidos: number; ingresos: { uid: string }[]; cursor: number } } };
+const { sincronizar, claveCorrecta } = require('../../../servidor/servidor.js') as { claveCorrecta: (c: string | undefined, t: string) => boolean; sincronizar: (a: unknown, c: unknown) => { estado: number; datos: { recibidos: number; ingresos: { uid: string }[]; cursor: number } } };
 
 const memoria = () => {
   const datos: Record<string, unknown> = {};
@@ -20,6 +20,12 @@ describe('servidor de sincronización', () => {
     expect(r2.datos.recibidos).toBe(1);
     expect(r2.datos.ingresos.map((i) => i.uid)).toEqual(['u1']);
     expect(sincronizar(a, { evento: 'EXPO26', dispositivo: 'd1', desde: 1, ingresos: [] }).datos.ingresos.map((i) => i.uid)).toEqual(['u2']);
+  });
+
+  it('compara la clave de acceso', () => {
+    expect(claveCorrecta(`Bearer ${'x'.repeat(16)}`, 'x'.repeat(16))).toBe(true);
+    expect(claveCorrecta('Bearer otra', 'x'.repeat(16))).toBe(false);
+    expect(claveCorrecta(undefined, 'x'.repeat(16))).toBe(false);
   });
 
   it('rechaza datos mal formados', () => {
