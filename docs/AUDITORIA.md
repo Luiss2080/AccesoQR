@@ -111,3 +111,20 @@ Estados: **hecho** (ya estaba), **hecho ahora** (en esta vuelta), **imposible si
 - Probar la cámara, el sonido, la vibración y el modo avión en un teléfono Android real (la vista web no tiene cámara; ahí se usa el ingreso manual).
 - Publicar el servidor de sincronización con HTTPS en una máquina de la organización: decisión del usuario (el código y sus pruebas están listos).
 - APK, piloto con clientes y release v1.0.0.
+
+## Revisión final BRIEF7 (24/12/2026)
+
+Recorrido en la exportación web con la demo (puerto 8090), en celular 412×915 y tablet 820×1180, claro y oscuro, con
+las tres cuentas (Valeria organizadora, Marco portero, Lucía sin eventos), comparando con las capturas de CrucePass.
+
+- **Login:** cabecera con imagen y velo, tarjeta superpuesta, campos con ícono, botón con degradado, «Acceso rápido de
+  prueba» que solo rellena y «Síguenos en redes» con íconos reales. Nombre y eslogan propios. Sin hallazgos.
+- **Inicio y menú:** saludo, evento activo con progreso, resumen, accesos rápidos, cola y actividad reciente; barra
+  inferior con el botón central Escanear. Estados vacíos ilustrados con Lucía. Sin desbordes en tablet ni errores de
+  consola en ninguna pantalla (19 rutas recorridas). El portero no ve Administración y no puede crear eventos.
+- **Acciones reales probadas:** crear evento (queda en la lista y como activo), agregar asistente (aparece en la
+  búsqueda), borrar evento con su diálogo de confirmación (desaparece de la lista) y exportar el informe en CSV
+  (se descarga `informe-EXPO26.csv`).
+- **Corregido:** «Sincronizar puertas» mostraba «Puerta con identificador ddemo»; ahora dice «Identificador: D7Q2M4»
+  (en mayúsculas y con el mismo formato que genera un teléfono real).
+- **Verificación:** `tsc --noEmit` sin errores; `npm test` 15 suites y 73 pruebas en verde.
