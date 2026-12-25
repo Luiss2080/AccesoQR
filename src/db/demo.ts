@@ -80,7 +80,7 @@ export async function sembrarDemo(db: SQLiteDatabase): Promise<void> {
           g.puerta,
           g.fecha,
           g.tipo,
-          g.remoto ? 'dpuertasur' : 'ddemo',
+          g.remoto ? 'd5r9t2' : 'd7q2m4',
           g.remoto ? 'remoto' : 'local',
           g.remoto ? 'Puerta Sur' : 'marco',
         );
@@ -114,7 +114,7 @@ export async function sembrarDemo(db: SQLiteDatabase): Promise<void> {
     await db.runAsync("INSERT INTO reclamos (tema, detalle, estado, creado_en, actualizado_en, nota) VALUES ('Algo no funciona', 'La cámara tarda en enfocar con poca luz en la Puerta Sur.', 'en_revision', ?, ?, 'Probamos con la linterna del teléfono: mejora la lectura.')", hace(3), hace(1));
     await db.runAsync("INSERT INTO reclamos (tema, detalle, estado, creado_en, actualizado_en, nota) VALUES ('Una idea', 'Sería útil ver cuántas personas entraron en la última hora.', 'resuelto', ?, ?, 'Listo: el inicio muestra los ingresos de la última hora.')", hace(10), hace(6));
     await guardarAjuste(db, 'organizacion_nombre', 'Ferias del Oriente');
-    await guardarAjuste(db, 'dispositivo', 'ddemo');
+    await guardarAjuste(db, 'dispositivo', 'd7q2m4');
     await guardarAjuste(db, 'demo_sembrada', '1');
   });
 }

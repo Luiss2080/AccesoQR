@@ -106,7 +106,7 @@ export default function SincronizacionPuertas() {
 
       <Aparece indice={1}>
         <Hoja relleno={espacios.l}>
-          <TituloSeccion titulo="Este teléfono" subtitulo={`Puerta con identificador ${sync.dispositivo}`} />
+          <TituloSeccion titulo="Este teléfono" subtitulo={`Identificador: ${sync.dispositivo.toUpperCase()}`} />
           <FilaDato etiqueta="Ingresos sin compartir" valor={String(sync.pendientes)} color={sync.pendientes ? pal.aviso : undefined} />
           <FilaDato etiqueta="Ingresos ya compartidos" valor={String(sync.enviados)} />
           <FilaDato etiqueta="Recibidos de otras puertas" valor={String(sync.recibidos)} />
