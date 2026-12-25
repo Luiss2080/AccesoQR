@@ -127,4 +127,6 @@ las tres cuentas (Valeria organizadora, Marco portero, Lucía sin eventos), comp
   (se descarga `informe-EXPO26.csv`).
 - **Corregido:** «Sincronizar puertas» mostraba «Puerta con identificador ddemo»; ahora dice «Identificador: D7Q2M4»
   (en mayúsculas y con el mismo formato que genera un teléfono real).
+- **Corregido:** los reclamos y el aviso de restaurar respaldo tomaban el día de la marca de tiempo en UTC; de noche
+  (Bolivia, UTC−4) salía el día siguiente y «ayer» se mostraba como «Hoy». Ahora usan la fecha local.
 - **Verificación:** `tsc --noEmit` sin errores; `npm test` 15 suites y 73 pruebas en verde.
