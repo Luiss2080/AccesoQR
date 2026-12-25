@@ -44,7 +44,7 @@ export default function Respaldo() {
       const n = resumenRespaldo(r);
       const ok = await confirmar({
         titulo: 'Restaurar el respaldo',
-        mensaje: `Del ${fechaCorta(r.creado.slice(0, 10))}: ${n.eventos} eventos, ${n.asistentes} asistentes, ${n.ingresos} ingresos y ${n.lecturas} lecturas. Reemplaza todos los datos actuales de la organización y no se puede deshacer.`,
+        mensaje: `Del ${fechaCorta(hoyISO(new Date(r.creado)))}: ${n.eventos} eventos, ${n.asistentes} asistentes, ${n.ingresos} ingresos y ${n.lecturas} lecturas. Reemplaza todos los datos actuales de la organización y no se puede deshacer.`,
         icono: 'cloud-upload-outline',
         textoAceptar: 'Restaurar',
         peligro: true,
