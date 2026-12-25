@@ -10,6 +10,7 @@ import { eventoActivo, obtenerEvento, type EventoResumen } from '../src/db/event
 import { datosInforme } from '../src/db/informe';
 import { compartirPdf, compartirTexto } from '../src/lib/archivos';
 import { htmlInforme } from '../src/lib/documentos';
+import { hoyISO } from '../src/lib/format';
 import { asistentesConConsentimiento, informeCsv, type AsistenteInforme, type Informe } from '../src/lib/informe';
 import { useDiseno } from '../src/ui/diseno';
 import { imagenes } from '../src/ui/imagenes';
@@ -46,7 +47,7 @@ export default function InformeAsistencia() {
     setGenerando(formato);
     try {
       const nombres = conNombres ? asistentesConConsentimiento(datos.asistentes) : null;
-      if (formato === 'pdf') await compartirPdf(htmlInforme(evento, datos.informe, datos.asistentes, conNombres, new Date().toISOString().slice(0, 10)), `Informe ${evento.nombre}`);
+      if (formato === 'pdf') await compartirPdf(htmlInforme(evento, datos.informe, datos.asistentes, conNombres, hoyISO()), `Informe ${evento.nombre}`);
       else await compartirTexto(`informe-${evento.codigo}.csv`, informeCsv(evento.nombre, datos.informe, nombres), 'text/csv');
     } catch (e) {
       void avisar({ titulo: 'No se pudo generar el informe', mensaje: e instanceof Error ? e.message : undefined, tipo: 'error' });
