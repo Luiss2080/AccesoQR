@@ -47,13 +47,13 @@ export function PorEvento({ datos, alto }: { datos: Estadisticas; alto: number }
       <TituloSeccion titulo="Asistentes por evento" subtitulo="Inscritos y quiénes ingresaron, en los últimos eventos" />
       <BarrasDobles
         datos={datos.porEvento.map((e, i) => ({ etiqueta: fechaCorta(e.fecha), a: e.inscritos, b: e.asistieron, resaltada: i === datos.porEvento.length - 1 }))}
-        colorA={colores.claro}
+        colorA={colores.alerta}
         colorB={colores.primario}
         alto={alto}
         describir={(d) => `${d.etiqueta}: ${d.a} inscritos y ${d.b} asistieron`}
       />
       <View className="flex-row flex-wrap justify-center gap-l">
-        <Leyenda color={colores.claro} texto="Inscritos" />
+        <Leyenda color={colores.alerta} texto="Inscritos" />
         <Leyenda color={colores.primario} texto="Asistieron" />
       </View>
     </Hoja>
@@ -68,11 +68,11 @@ export function PorHora({ datos, alto }: { datos: Estadisticas; alto: number }) 
       {datos.porHora.length ? (
         <>
           <BarrasDobles
-            datos={datos.porHora.map((h) => ({ etiqueta: `${String(h.hora).padStart(2, '0')}h`, a: h.ingresos, b: h.reingresos, resaltada: h.hora === datos.horaPico }))}
-            colorA={colores.primario}
-            colorB={colores.alerta}
+            datos={datos.porHora.map((h) => ({ etiqueta: `${String(h.hora).padStart(2, '0')}h`, a: h.reingresos, b: h.ingresos, resaltada: h.hora === datos.horaPico }))}
+            colorA={colores.alerta}
+            colorB={colores.primario}
             alto={alto}
-            describir={(d) => `${d.etiqueta}: ${d.a} ingresos y ${d.b} reingresos`}
+            describir={(d) => `${d.etiqueta}: ${d.b} ingresos y ${d.a} reingresos`}
           />
           <View className="flex-row flex-wrap justify-center gap-l">
             <Leyenda color={colores.primario} texto={`Ingresos (${numero(datos.ingresos)})`} />
