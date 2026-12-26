@@ -19,6 +19,7 @@ const ACCESOS: Acceso[] = [
   { icono: 'warning', titulo: 'Alertas', detalle: 'repetidos', ruta: '/deteccion-repetidos' },
   { icono: 'sync', titulo: 'Puertas', detalle: 'sincronizar', ruta: '/sincronizacion-entre-puertas' },
   { icono: 'cloud-upload', titulo: 'Importar', detalle: 'inscritos CSV', ruta: '/importar-inscritos', soloOrganizador: true },
+  { icono: 'bar-chart', titulo: 'Estadísticas', detalle: 'con gráficos', ruta: '/estadisticas', soloOrganizador: true },
   { icono: 'stats-chart', titulo: 'Informe', detalle: 'PDF y CSV', ruta: '/informe-asistencia', soloOrganizador: true },
   { icono: 'calendar', titulo: 'Eventos', detalle: 'y puertas', ruta: '/eventos', soloOrganizador: true },
 ];
