@@ -189,6 +189,8 @@ export default function Ajustes() {
             </View>
             <OpcionHoja icono="calendar" texto="Eventos" detalle="Crear, editar, puertas y reingresos" onPress={() => router.push('/eventos')} />
             <Separador />
+            <OpcionHoja icono="bar-chart" texto="Estadísticas" detalle="Eventos, asistentes, ingresos por hora y tasa" onPress={() => router.push('/estadisticas')} />
+            <Separador />
             <OpcionHoja icono="stats-chart" texto="Informe de asistencia" detalle="Por hora, tipo y puerta, en PDF y CSV" onPress={() => router.push('/informe-asistencia')} />
             <Separador />
             <OpcionHoja icono="people" texto="Equipo de puertas" detalle="Cuentas de los porteros" onPress={() => router.push('/usuarios')} />
