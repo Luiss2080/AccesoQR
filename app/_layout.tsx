@@ -62,6 +62,7 @@ function Raiz() {
           <Stack.Screen name="nuevo" />
           <Stack.Screen name="importar-inscritos" />
           <Stack.Screen name="informe-asistencia" />
+          <Stack.Screen name="estadisticas" />
           <Stack.Screen name="usuarios" />
           <Stack.Screen name="respaldo" />
         </Stack.Protected>
